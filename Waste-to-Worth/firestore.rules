@@ -1,0 +1,38 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userId} {
+      allow create: if request.auth != null
+        && request.auth.uid == userId
+        && request.resource.data.uid == userId
+        && request.resource.data.role == 'user'
+        && request.resource.data.keys().hasOnly(['uid', 'name', 'email', 'role', 'createdAt']);
+      allow read: if request.auth != null && request.auth.uid == userId;
+      allow update: if request.auth != null
+        && request.auth.uid == userId
+        && request.resource.data.role == resource.data.role
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.keys().hasOnly(['uid', 'name', 'email', 'role', 'createdAt', 'updatedAt']);
+      allow delete: if false;
+
+      match /submissions/{submissionId} {
+        allow read: if request.auth != null && request.auth.uid == userId;
+        allow create: if request.auth != null
+          && request.auth.uid == userId
+          && request.resource.data.keys().hasOnly(['category', 'confidence', 'label', 'model', 'advice', 'fileName', 'createdAt'])
+          && request.resource.data.category in ['Plastic', 'Paper', 'Metal', 'Glass', 'Organic', 'E-waste', 'Other waste']
+          && request.resource.data.confidence is number
+          && request.resource.data.confidence >= 0
+          && request.resource.data.confidence <= 1
+          && request.resource.data.model == 'gemini-3.8-flash'
+          && request.resource.data.label is string
+          && request.resource.data.fileName is string
+          && request.resource.data.createdAt is timestamp
+          && request.resource.data.advice is map
+          && request.resource.data.advice.keys().hasOnly(['recycle', 'reuse', 'disposal'])
+          && request.resource.data.advice.keys().hasAll(['recycle', 'reuse', 'disposal']);
+        allow update, delete: if false;
+      }
+    }
+  }
+}

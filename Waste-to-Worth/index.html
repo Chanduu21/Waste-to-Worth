@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7f1">
+    <meta name="description" content="Identify household waste and find practical recycling, reuse, and disposal guidance.">
+    <title>Waste to Worth | Sort smarter</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/style.css">
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+    <script type="module" src="./js/app.js"></script>
+  </head>
+  <body>
+    <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+    <main id="auth-view" class="auth-view">
+      <section class="auth-story" aria-label="Waste to Worth">
+        <div class="auth-story__image"></div>
+        <a class="brand brand--light" href="/" aria-label="Waste to Worth home">
+          <span class="brand__mark"><i data-lucide="sprout"></i></span>
+          <span>Waste <em>to</em> Worth</span>
+        </a>
+        <div class="auth-story__copy">
+          <p class="eyebrow eyebrow--light"><span></span> SMALL CHOICES, CIRCULAR FUTURES</p>
+          <h1>Give everyday waste a <i>better next life.</i></h1>
+          <p>Know what it is. Find out what to do next. Make every sort count.</p>
+          <div class="story-proof"><i data-lucide="sparkles"></i><span>Clear guidance, one item at a time</span></div>
+        </div>
+        <span class="auth-story__credit">A more thoughtful way to sort.</span>
+      </section>
+
+      <section class="auth-panel">
+        <div class="auth-panel__top"><span>YOUR CIRCULAR LIVING SPACE</span><span class="online-mark"><i></i> PRIVATE & SECURE</span></div>
+        <div class="auth-form-wrap">
+          <p class="eyebrow" id="auth-eyebrow">WELCOME BACK</p>
+          <h2 id="auth-title">Good to see you.</h2>
+          <p class="muted auth-lead" id="auth-lead">Sign in to pick up where you left off.</p>
+
+          <form id="auth-form" class="auth-form">
+            <label id="name-field" class="form-field is-hidden">
+              <span>Your name</span>
+              <input id="display-name" name="name" type="text" autocomplete="name" maxlength="80" placeholder="How should we call you?">
+            </label>
+            <label class="form-field">
+              <span>Email address</span>
+              <input id="email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com">
+            </label>
+            <label class="form-field">
+              <span>Password</span>
+              <input id="password" name="password" type="password" autocomplete="current-password" required minlength="6" placeholder="At least 6 characters">
+            </label>
+            <p id="auth-error" class="form-error" role="alert"></p>
+            <button id="auth-submit" class="button button--primary button--wide" type="submit"><span>Sign in</span><i data-lucide="arrow-right"></i></button>
+          </form>
+
+          <p class="auth-switch"><span id="auth-switch-copy">New to Waste to Worth?</span> <button id="auth-switch" class="text-button" type="button">Create an account</button></p>
+          <p class="auth-privacy"><i data-lucide="lock-keyhole"></i> Your account and analysis history stay private.</p>
+        </div>
+        <div class="auth-panel__bottom"><span>WASTE TO WORTH</span><span>THOUGHTFUL SORTING, BETTER TOMORROWS</span></div>
+      </section>
+    </main>
+
+    <div id="app-view" class="app-view is-hidden">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="#overview" aria-label="Waste to Worth dashboard">
+          <span class="brand__mark"><i data-lucide="sprout"></i></span>
+          <span>Waste <em>to</em> Worth</span>
+        </a>
+        <div class="workspace-label">YOUR WORKSPACE</div>
+        <nav class="side-nav" aria-label="Main navigation">
+          <button class="nav-link is-active" type="button" data-page="overview"><i data-lucide="layout-dashboard"></i><span>Overview</span></button>
+          <button class="nav-link" type="button" data-page="history"><i data-lucide="history"></i><span>My history</span><span class="nav-count" id="history-count">0</span></button>
+          <button class="nav-link" type="button" data-page="profile"><i data-lucide="user-round"></i><span>My profile</span></button>
+          <button id="admin-nav" class="nav-link is-hidden" type="button" data-page="admin"><i data-lucide="shield-check"></i><span>Admin</span></button>
+        </nav>
+        <div class="sidebar-note">
+          <div class="sidebar-note__top"><i data-lucide="leaf"></i><span>GOOD TO KNOW</span></div>
+          <p>Local recycling rules differ. When in doubt, check your council's sorting guide.</p>
+        </div>
+        <div class="sidebar-bottom">
+          <div class="sidebar-user"><span class="avatar" id="sidebar-avatar">W</span><span class="sidebar-user__text"><strong id="sidebar-name">Member</strong><small id="sidebar-email">Signed in</small></span><button id="sign-out" class="icon-button" type="button" aria-label="Sign out" title="Sign out"><i data-lucide="log-out"></i></button></div>
+          <span class="sidebar-version">WASTE TO WORTH <b>·</b> 01</span>
+        </div>
+      </aside>
+
+      <div class="main-column">
+        <header class="topbar">
+          <button id="mobile-menu" class="icon-button mobile-menu" type="button" aria-label="Open navigation" aria-expanded="false"><i data-lucide="menu"></i></button>
+          <div class="breadcrumb"><span>Workspace</span><i data-lucide="chevron-right"></i><strong id="page-crumb">Overview</strong></div>
+          <div class="topbar-right"><span class="today-label" id="today-label"></span><span class="topbar-avatar" id="topbar-avatar">W</span></div>
+        </header>
+
+        <section id="overview-page" class="page-content">
+          <div class="welcome-row">
+            <div><p class="eyebrow"><span class="eyebrow-dot"></span> YOUR IMPACT, IN PROGRESS</p><h1 id="welcome-title">A little more mindful, every day.</h1><p class="muted">Identify an item and get a clear next step for it.</p></div>
+            <div class="welcome-date"><i data-lucide="calendar-days"></i><span id="welcome-date"></span></div>
+          </div>
+
+          <section class="metrics-grid" aria-label="Your activity">
+            <article class="metric metric--green"><div class="metric__label"><span>Items analyzed</span><i data-lucide="scan-search"></i></div><strong id="metric-total">0</strong><small>Since you joined</small><span class="metric__ornament"></span></article>
+            <article class="metric metric--cream"><div class="metric__label"><span>Top category</span><i data-lucide="recycle"></i></div><strong id="metric-top">—</strong><small id="metric-top-hint">Your most sorted material</small><span class="metric__ornament metric__ornament--leaf"></span></article>
+            <article class="metric metric--blue"><div class="metric__label"><span>Latest sort</span><i data-lucide="clock-3"></i></div><strong id="metric-latest">—</strong><small id="metric-latest-date">Your latest analysis</small><span class="metric__ornament metric__ornament--ring"></span></article>
+          </section>
+
+          <section class="work-grid">
+            <article class="surface upload-card" id="upload-card">
+              <div class="section-heading"><div><p class="eyebrow">START WITH AN ITEM</p><h2>What are we sorting?</h2></div><span class="step-badge">01 <i data-lucide="arrow-down-right"></i></span></div>
+              <p class="muted upload-intro">Add one clear photo. Our image model will suggest a material and practical next steps.</p>
+              <div id="drop-zone" class="drop-zone" tabindex="0" role="button" aria-label="Choose an image to analyze">
+                <input id="image-input" class="visually-hidden" type="file" accept="image/jpeg,image/png,image/webp">
+                <input id="camera-input" class="visually-hidden" type="file" accept="image/jpeg,image/png,image/webp" capture="environment">
+                <div id="upload-empty" class="upload-empty"><span class="upload-icon"><i data-lucide="image-up"></i></span><strong>Drop an image here</strong><span>or choose a photo from your device</span><small>JPG, PNG or WebP · up to 8 MB</small></div>
+                <div id="upload-preview" class="upload-preview is-hidden"><img id="preview-image" alt="Selected item preview"><div class="preview-caption"><span id="preview-name"></span><button id="remove-image" class="icon-button" type="button" aria-label="Remove selected image"><i data-lucide="x"></i></button></div></div>
+              </div>
+              <div class="upload-actions"><button id="choose-image" class="button button--secondary" type="button"><i data-lucide="folder-open"></i><span>Choose image</span></button><button id="take-photo" class="button button--quiet" type="button"><i data-lucide="camera"></i><span>Take photo</span></button><button id="analyze-button" class="button button--primary analyze-button" type="button" disabled><span>Analyze item</span><i data-lucide="arrow-up-right"></i></button></div>
+              <p id="upload-status" class="upload-status" role="status" aria-live="polite"></p>
+            </article>
+
+            <article class="result-card" id="result-card" aria-live="polite">
+              <div class="result-card__top"><span class="result-kicker"><i data-lucide="scan-line"></i> YOUR RESULT</span><span class="result-status" id="result-status">READY WHEN YOU ARE</span></div>
+              <div id="result-empty" class="result-empty"><span class="result-illustration"><i data-lucide="scan-search"></i><span></span></span><h2>Your next step starts here.</h2><p>After an image is analyzed, your suggested category and sorting guidance will appear in this space.</p><div class="result-categories"><span>PLASTIC</span><b>·</b><span>PAPER</span><b>·</b><span>METAL</span><b>·</b><span>AND MORE</span></div></div>
+              <div id="result-content" class="result-content is-hidden">
+                <p class="result-eyebrow">SUGGESTED CATEGORY</p><div class="result-category-row"><h2 id="result-category">Plastic</h2><span class="confidence-pill"><i data-lucide="badge-check"></i><span id="result-confidence">0%</span></span></div>
+                <p id="result-model-note" class="model-note">Gemini confidence estimate · not calibrated</p>
+                <div class="confidence-track"><span id="confidence-fill"></span></div>
+                <p id="result-label" class="result-label"></p>
+                <div class="advice-list"><div><span class="advice-icon advice-icon--recycle"><i data-lucide="recycle"></i></span><p><strong>Recycle</strong><span id="advice-recycle"></span></p></div><div><span class="advice-icon advice-icon--reuse"><i data-lucide="refresh-cw"></i></span><p><strong>Reuse</strong><span id="advice-reuse"></span></p></div><div><span class="advice-icon advice-icon--dispose"><i data-lucide="trash-2"></i></span><p><strong>Dispose</strong><span id="advice-disposal"></span></p></div></div>
+              </div>
+              <div class="result-footnote"><i data-lucide="info"></i><span>Always follow your local authority's sorting rules.</span></div>
+            </article>
+          </section>
+
+          <section class="lower-grid">
+            <article class="surface recent-card"><div class="section-heading section-heading--compact"><div><p class="eyebrow">KEEP YOUR MOMENTUM</p><h2>Recently sorted</h2></div><button class="inline-link" type="button" data-page="history">See all <i data-lucide="arrow-up-right"></i></button></div><div id="recent-list" class="recent-list"><div class="empty-list"><i data-lucide="layers-2"></i><span>Your analyzed items will show up here.</span></div></div></article>
+            <article class="field-note"><div class="field-note__stamp"><i data-lucide="sprout"></i><span>FIELD NOTE 01</span></div><h2>Less waste begins with a better question.</h2><p>Can it be reused? Can it be repaired? Could someone else use it? A few seconds of thought can keep useful materials in circulation.</p><span class="field-note__line"></span><span class="field-note__signoff">ONE ITEM AT A TIME</span></article>
+          </section>
+        </section>
+
+        <section id="history-page" class="page-content is-hidden">
+          <div class="page-title-row"><div><p class="eyebrow"><span class="eyebrow-dot"></span> YOUR SORTING JOURNAL</p><h1>My history</h1><p class="muted">A record of the items you have analyzed.</p></div><button class="button button--primary" type="button" data-page="overview"><i data-lucide="scan-search"></i><span>Analyze an item</span></button></div>
+          <article class="surface history-surface"><div class="history-header"><div><h2>All analyzed items</h2><p class="muted">Your private activity, newest first.</p></div><span class="history-total" id="history-total">0 items</span></div><div id="history-list" class="history-list"><div class="empty-list"><i data-lucide="history"></i><span>No items analyzed yet.</span></div></div></article>
+        </section>
+
+        <section id="profile-page" class="page-content is-hidden">
+          <div class="page-title-row"><div><p class="eyebrow"><span class="eyebrow-dot"></span> YOUR ACCOUNT</p><h1>My profile</h1><p class="muted">Your account details and preferences.</p></div></div>
+          <div class="profile-grid"><article class="surface profile-card"><div class="profile-card__heading"><span class="profile-avatar" id="profile-avatar">W</span><div><h2 id="profile-heading">Your profile</h2><p class="muted">Waste to Worth member</p></div></div><form id="profile-form" class="profile-form"><label class="form-field"><span>Display name</span><input id="profile-name" name="name" type="text" required maxlength="80"></label><label class="form-field"><span>Email address</span><input id="profile-email" name="email" type="email" disabled></label><p id="profile-status" class="profile-status" role="status"></p><button class="button button--primary" type="submit"><i data-lucide="save"></i><span>Save changes</span></button></form></article><aside class="profile-note"><i data-lucide="shield-check"></i><h2>Your data stays yours.</h2><p>Your profile and analysis history are restricted to your account. Images are processed temporarily and are not saved in Firebase Storage.</p></aside></div>
+        </section>
+
+        <section id="admin-page" class="page-content is-hidden">
+          <div class="page-title-row"><div><p class="eyebrow"><span class="eyebrow-dot"></span> MANAGEMENT</p><h1>Admin overview</h1><p class="muted">Cross-account administration is disabled in this browser-only setup.</p></div><button id="refresh-admin" class="icon-button refresh-button" type="button" aria-label="Refresh admin overview" title="Refresh"><i data-lucide="refresh-cw"></i></button></div>
+          <div class="admin-metrics"><article class="metric metric--green"><div class="metric__label"><span>Members shown</span><i data-lucide="users-round"></i></div><strong id="admin-user-count">—</strong><small>Requires a trusted admin service</small></article><article class="metric metric--cream"><div class="metric__label"><span>Recent analyses</span><i data-lucide="scan-search"></i></div><strong id="admin-submission-count">—</strong><small>Private to each account</small></article></div>
+          <article class="surface admin-table-card"><div class="admin-section-title"><div><h2>Members</h2><p class="muted">Firebase Authentication account management is not exposed to browser clients.</p></div></div><div class="table-scroll"><table><thead><tr><th>Member</th><th>Role</th><th>Joined</th><th>Access</th></tr></thead><tbody id="admin-users-body"><tr><td colspan="4" class="table-empty">A secure admin service is required for account management.</td></tr></tbody></table></div></article>
+          <article class="surface admin-table-card"><div class="admin-section-title"><div><h2>Recent submissions</h2><p class="muted">Users can read only their own classification history.</p></div></div><div class="table-scroll"><table><thead><tr><th>Category</th><th>Member ID</th><th>Model score</th><th>Submitted</th></tr></thead><tbody id="admin-submissions-body"><tr><td colspan="4" class="table-empty">Cross-account history is not available without a trusted admin service.</td></tr></tbody></table></div></article>
+        </section>
+
+        <footer class="app-footer"><span>WASTE TO WORTH <b>·</b> MAKE ROOM FOR WHAT MATTERS</span><span>Sort thoughtfully. Live lightly.</span></footer>
+      </div>
+    </div>
+  </body>
+</html>
